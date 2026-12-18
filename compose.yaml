@@ -1,0 +1,20 @@
+name: cows
+
+services:
+  cows:
+    build: .
+    image: cows:local
+    container_name: cows
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:61472:61472
+    environment:
+      BASE_URL: https://cows.example.com
+      YOUTUBE_ID: U-ooVZa040Q
+      BACKUP_YOUTUBE_ID: CvhjgMSzKWI
+      THIRD_YOUTUBE_ID: dKFwk3MDu74
+    volumes:
+      - data:/data
+
+volumes:
+  data:
