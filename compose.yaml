@@ -10,7 +10,9 @@ services:
       - 127.0.0.1:61472:61472
     environment:
       BASE_URL: https://cows.example.com
-      YOUTUBE_ID: U-ooVZa040Q
+      YOUTUBE_ID: IA6Jx1FYUbg
+      YOUTUBE_CHANNEL: UCyEns5uyTc4DhJbFMhJNiXw
+      YOUTUBE_TITLE: Rinder LIVE
       BACKUP_YOUTUBE_ID: CvhjgMSzKWI
       THIRD_YOUTUBE_ID: dKFwk3MDu74
     volumes:

@@ -10,11 +10,13 @@ Install: `https://<your-domain>/manifest.json`
 - Start, or apply a change: `docker compose up -d --build`
 - If the stream stops because YouTube changed something, get the newest yt-dlp:
   `docker compose build --no-cache && docker compose up -d`
-- If the cam moves to a new video, set `YOUTUBE_ID` in `compose.yaml`.
-- Failover: every minute the cams are checked in order: main (`YOUTUBE_ID`),
-  backup (`BACKUP_YOUTUBE_ID`), third (`THIRD_YOUTUBE_ID`). `/cows.m3u8` carries
-  the first one on the air, so it goes back to a higher cam as soon as that is
-  live again. A cam that stops mid-stream sits out for two minutes first.
+- When the main cam's broadcast (`YOUTUBE_ID`) is over, the channel's new one is
+  found by itself (`YOUTUBE_CHANNEL`, and `YOUTUBE_TITLE` for words in its title).
+- Failover: every minute all cams are checked: main, backup
+  (`BACKUP_YOUTUBE_ID`), third (`THIRD_YOUTUBE_ID`). `/cows.m3u8` carries the
+  first one on the air, so a backup only shows while every cam before it is
+  down. A cam that stops mid-stream sits out for two minutes before it is used
+  again, longer if it keeps happening.
 - Smooth playback: the cams upload unevenly, so `/cows.m3u8` runs about a minute
   behind live. Segments are held back and handed out at real-time pace, and that
   reserve rides out slow patches (`reserve_s` in `/health`; `RESERVE` in `cows.py`). Players already watching
